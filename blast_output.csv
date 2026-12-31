@@ -1,0 +1,6 @@
+Accession_ID,Gene_Symbol,Protein_Name,Organism,Query_Cover,Percent_Identity,E_value,Biological_Function,Data_Provenance
+NP_000509.1,HBB,Hemoglobin subunit beta,Homo sapiens (Human),100%,100.00%,1e-103,Oxygen transport as part of adult hemoglobin HbA (α2β2),Mentor-provided example; not independently verified
+XP_508242.1,HBB,Hemoglobin subunit beta,Pan troglodytes (Chimpanzee),100%,100.00%,1e-103,Primate beta-globin ortholog; oxygen binding and transport,Mentor-provided example; not independently verified
+CAA43421.1,HBB,Hemoglobin subunit beta,Gorilla gorilla (Gorilla),100%,99.32%,6e-103,Closely related beta-globin sequence; oxygen transport,Mentor-provided example; not independently verified
+P02026,HBB,Hemoglobin subunit beta,Macaca mulatta (Rhesus macaque),99%,94.52%,2e-97,Beta-globin subunit involved in erythrocyte oxygen transport,Mentor-provided example; not independently verified
+NP_000510.1,HBD,Hemoglobin subunit delta,Homo sapiens (Human),100%,93.20%,4e-96,Delta-globin chain; contributes to minor adult hemoglobin HbA2 (α2δ2),Mentor-provided example; not independently verified
