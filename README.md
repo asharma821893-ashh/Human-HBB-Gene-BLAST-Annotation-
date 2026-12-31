@@ -1,66 +1,55 @@
-Human HBB Gene: Database Search and Annotation
+# Database Search and Sequence Annotation: Human HBB
 
-1. Project Overview
+## Project objective
+Use the human hemoglobin subunit beta (HBB) protein sequence as a query for a protein sequence similarity search, then interpret the strongest matches and summarize their biological functions.
 
-This project involves the identification and annotation of the human Hemoglobin Subunit Beta (HBB) gene using the NCBI nucleotide database and BLASTN.
+## Query sequence
+- Protein: Hemoglobin subunit beta (beta-globin)
+- Organism: *Homo sapiens*
+- RefSeq protein accession supplied in the project brief: `NP_000509.1`
+- Sequence length: 147 amino acids (verified by counting the FASTA sequence in this repository)
+- FASTA file: `query_HBB.fasta`
 
-The objective was to compare a query DNA sequence with publicly available nucleotide sequences and interpret the resulting sequence similarities.
+## Search method and parameters
+The mentor-provided example specifies:
+- Database: NCBI non-redundant protein database (nr)
+- Tool: NCBI Protein BLAST (BLASTp)
+- Substitution matrix: BLOSUM62
+- Gap costs: existence 11, extension 1
+- Expect threshold: 0.05
+- Word size: 6
+- Low-complexity filtering/compositional adjustment: enabled
 
-2. Tools and Database Used
+**Important reproducibility note:** These are the parameters stated in the mentor's example. The hit rows currently included in `blast_output.csv` were also transcribed from that example; they are not an independently retrieved or exported NCBI BLAST result. Do not describe this CSV as raw NCBI output until you run the query at NCBI and replace it with the actual downloaded result. BLAST defaults and parameter labels can vary by interface/version, so record the settings shown on the run you actually perform.
 
-* Database: NCBI Nucleotide (nt)
-* Tool: NCBI BLAST
-* Program: BLASTN
-* Query accession: NM_000518.5
-* Organism: Homo sapiens
-* Molecule type: mRNA
-* Query length: 628 bp
+## How to reproduce the search
+1. Open NCBI Protein BLAST: https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastp
+2. Paste the sequence from `query_HBB.fasta` into the protein query field (or upload the FASTA file).
+3. Select the `nr` database.
+4. Set the parameters listed above where the interface allows them; retain the exact values displayed by the current interface.
+5. Run BLASTp.
+6. Save/export the results table (including accession, description, query cover, percent identity, and E-value) and replace the example rows in `blast_output.csv`.
+7. Review the top hits and update `annotation_table.csv` if the actual output differs.
+8. Save the BLAST results page or export alongside the CSV if your mentor expects evidence of the run.
 
-3. BLAST Search Parameters
+## Interpretation of the mentor-provided example
+- The human HBB hit is the self-match and is presented as a 100% identity, full-coverage match.
+- The chimpanzee and gorilla entries are presented as close primate beta-globin matches, consistent with strong sequence conservation.
+- The rhesus macaque entry is presented as a more distant primate match.
+- Human HBD (delta-globin) is a related human globin paralog, rather than an HBB ortholog. Its similarity illustrates relatedness within the beta-globin gene family.
+- Very small E-values in the example indicate that the reported alignments are highly unlikely to arise by chance under the BLAST statistical model.
 
-Parameter	Value
-Program	BLASTN
-Word size	28
-Expect value	0.05
-Hitlist size	100
-Match/Mismatch	1 / -2
-Gap costs	0, 2.5
-Low complexity filter	Enabled
-Genetic code	1
+These interpretations are based on the example values supplied by the mentor. Confirm them against the actual BLAST alignments before final submission.
 
-4. Methodology
+## Repository files
+- `query_HBB.fasta` — HBB protein query in FASTA format.
+- `blast_output.csv` — mentor-example hit table, clearly marked as not independently verified.
+- `annotation_table.csv` — concise functional annotation table based on the same example.
+- `README.md` — method, parameters, interpretation, and reproducibility notes.
 
-1. Obtained the human HBB query sequence.
-2. Opened the NCBI BLAST nucleotide search tool.
-3. Submitted the query sequence for BLASTN analysis.
-4. Examined the resulting sequence matches.
-5. Downloaded the alignment and hit table files.
-6. Examined selected GenBank records to collect biological annotation information.
-7. Interpreted the sequence similarities and prepared an annotation table.
-
-5. Results and Interpretation
-
-The BLAST search identified highly similar nucleotide sequences associated with the human beta-globin gene.
-
-The top self-match showed 100% sequence identity and an E-value of 0.0.
-
-Other highly similar matches included human beta-globin mRNA records. These results support the identification of the query sequence as the HBB gene transcript.
-
-6. Files Included
-
-* K9S9YYR7014-Alignment.txt – Detailed BLAST alignment output.
-* K9S9YYR7014-Alignment-HitTable.csv – Tabular BLAST results.
-* annotation_table.csv – Biological annotation of selected matching sequences.
-
-7. Conclusion
-
-The NCBI BLASTN analysis successfully identified highly similar sequences corresponding to the human HBB gene.
-
-The alignment results and GenBank records provided information about sequence identity, query coverage, accession numbers and gene annotation.
-
-8. References
-
-* NCBI BLAST: https://blast.ncbi.nlm.nih.gov/Blast.cgi
-* NCBI Nucleotide: https://www.ncbi.nlm.nih.gov/nuccore/
-* NCBI GenBank: https://www.ncbi.nlm.nih.gov/genbank/
-  
+## Before submission
+- [ ] Run BLASTp yourself and replace example hit rows with the real exported results.
+- [ ] Update annotations to match the real hits.
+- [ ] Check that accession IDs, coverage, identity, and E-values match the BLAST report.
+- [ ] Keep the README honest about the source and method.
+- [ ] Push the four files to a **public** GitHub repository and submit its URL.
